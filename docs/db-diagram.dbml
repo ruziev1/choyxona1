@@ -1,0 +1,32 @@
+// Kafe menyusi va buyurtma — DB diagramma
+// dbdiagram.io saytiga shu matnni nusxalab qo'ying
+
+Table MenuItem {
+  id          integer   [pk, increment]
+  name        varchar   [not null, note: 'Taom nomi']
+  category    varchar   [not null, note: 'Masalan: Ichimliklar, Taomlar, Shirinliklar']
+  price       integer   [not null, note: "Narxi (so'm)"]
+  description varchar
+  available   boolean   [default: true, note: 'Hozir sotuvda bormi']
+  createdAt   datetime  [default: `now()`]
+}
+
+Table Order {
+  id           integer  [pk, increment]
+  customerName varchar  [not null]
+  status       varchar  [default: 'qabul_qilindi', note: 'qabul_qilindi | tayyorlanmoqda | tayyor']
+  total        integer  [not null, note: 'Jami summa — backend service hisoblaydi']
+  createdAt    datetime [default: `now()`]
+}
+
+// Savatdagi har bir qator: qaysi taomdan nechta olindi
+Table OrderItem {
+  id         integer [pk, increment]
+  orderId    integer [not null]
+  menuItemId integer [not null]
+  quantity   integer [not null]
+  price      integer [not null, note: 'Buyurtma paytidagi narx']
+}
+
+Ref: OrderItem.orderId > Order.id [delete: cascade]
+Ref: OrderItem.menuItemId > MenuItem.id

@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Kafe API",
+    "description": "Kafe menyusi va buyurtma — MenuItem va Order CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000/api" }],
+  "item": [
+    {
+      "name": "Menu",
+      "item": [
+        {
+          "name": "Barcha taomlar",
+          "request": { "method": "GET", "url": "{{baseUrl}}/menu" }
+        },
+        {
+          "name": "Kategoriya bo'yicha",
+          "request": { "method": "GET", "url": "{{baseUrl}}/menu?category=Ichimliklar" }
+        },
+        {
+          "name": "Bitta taom",
+          "request": { "method": "GET", "url": "{{baseUrl}}/menu/1" }
+        },
+        {
+          "name": "Taom qo'shish",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/menu",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Somsa\",\n  \"category\": \"Taomlar\",\n  \"price\": 8000,\n  \"description\": \"Tandir somsa\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Taomni tahrirlash",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/menu/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 37000,\n  \"available\": true\n}" }
+          }
+        },
+        {
+          "name": "Taomni o'chirish",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/menu/11" }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Barcha buyurtmalar",
+          "request": { "method": "GET", "url": "{{baseUrl}}/orders" }
+        },
+        {
+          "name": "Holat bo'yicha",
+          "request": { "method": "GET", "url": "{{baseUrl}}/orders?status=qabul_qilindi" }
+        },
+        {
+          "name": "Bitta buyurtma",
+          "request": { "method": "GET", "url": "{{baseUrl}}/orders/1" }
+        },
+        {
+          "name": "Buyurtma berish (savat)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Ali\",\n  \"items\": [\n    { \"menuItemId\": 1, \"quantity\": 2 },\n    { \"menuItemId\": 7, \"quantity\": 3 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Holatni o'zgartirish",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/orders/1/status",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"tayyorlanmoqda\"\n}" }
+          }
+        },
+        {
+          "name": "Buyurtmani o'chirish",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/orders/1" }
+        },
+        {
+          "name": "Statistika",
+          "request": { "method": "GET", "url": "{{baseUrl}}/orders/stats" }
+        }
+      ]
+    }
+  ]
+}

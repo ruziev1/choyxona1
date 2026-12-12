@@ -1,0 +1,33 @@
+const service = require('../services/order.service');
+
+async function getAll(req, res) {
+  const orders = await service.getAll(req.query.status);
+  res.json(orders);
+}
+
+async function getOne(req, res) {
+  const order = await service.getById(req.params.id);
+  res.json(order);
+}
+
+async function create(req, res) {
+  const order = await service.create(req.body);
+  res.status(201).json(order);
+}
+
+async function updateStatus(req, res) {
+  const order = await service.updateStatus(req.params.id, req.body.status);
+  res.json(order);
+}
+
+async function remove(req, res) {
+  await service.remove(req.params.id);
+  res.json({ message: "Buyurtma o'chirildi" });
+}
+
+async function getStats(req, res) {
+  const stats = await service.getStats();
+  res.json(stats);
+}
+
+module.exports = { getAll, getOne, create, updateStatus, remove, getStats };
