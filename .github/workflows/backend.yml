@@ -35,6 +35,7 @@ jobs:
 
   web:
     name: Web build
+    needs: backend
     runs-on: ubuntu-latest
     defaults:
       run:
