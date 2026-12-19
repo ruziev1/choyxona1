@@ -1,4 +1,4 @@
-name: CI/CD
+﻿name: CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -55,46 +55,3 @@ jobs:
           name: web-dist
           path: web/dist
           retention-days: 3
-
-  deploy:
-    name: VPS ga deploy
-    needs: [backend, web]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    env:
-      HOST: ${{ secrets.VPS_HOST }}
-      USER: ${{ secrets.VPS_USER }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: web-dist
-      - name: SSH sozlash
-        run: |
-          install -m 700 -d ~/.ssh
-          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
-      - name: Backend fayllarini yuborish
-        run: |
-          rsync -az --delete \
-            --exclude node_modules --exclude .env --exclude '*.db' --exclude '*.db-journal' \
-            backend/ "$USER@$HOST:/opt/choyxona/backend/"
-      - name: Web fayllarini yuborish
-        run: rsync -az --delete web-dist/ "$USER@$HOST:/var/www/choyxona/"
-      - name: Serverda yangilash va qayta ishga tushirish
-        run: |
-          ssh "$USER@$HOST" 'set -e
-            cd /opt/choyxona/backend
-            npm ci --omit=dev
-            npx prisma generate
-            npx prisma migrate deploy
-            chmod -R a+rX /var/www/choyxona
-            pm2 restart choyxona --update-env
-            pm2 save'
-      - name: Sayt ishlayaptimi
-        run: |
-          sleep 5
-          curl -fsS https://choyxona.ruziev.pro/api/menu > /dev/null
