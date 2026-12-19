@@ -1,6 +1,7 @@
 // Backend bilan ishlash — web dagi api.js bilan bir xil mantiq
 const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api';
 
+// Umumiy so'rov funksiyasi: xato bo'lsa backend xabarini chiqaradi
 async function request(path, options = {}) {
   const res = await fetch(API_URL + path, {
     headers: { 'Content-Type': 'application/json' },
@@ -13,6 +14,7 @@ async function request(path, options = {}) {
   return data;
 }
 
+// Har bir endpoint uchun bitta funksiya
 export const getMenu = () => request('/menu');
 export const getOrders = () => request('/orders');
 export const getOrder = (id) => request(`/orders/${id}`);

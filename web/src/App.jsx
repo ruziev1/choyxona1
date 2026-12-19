@@ -7,6 +7,7 @@ import OrderDetailPage from './pages/OrderDetailPage';
 import MenuFormPage from './pages/MenuFormPage';
 import StatsPage from './pages/StatsPage';
 
+// Asosiy komponent: navigatsiya, route lar va savat holati shu yerda
 function App() {
   // Savat: [{ id, name, price, quantity }]
   // Sahifa yangilansa ham yo'qolmasligi uchun localStorage dan o'qiymiz
@@ -15,6 +16,7 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
+  // Savat o'zgarganda localStorage ga saqlaymiz
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart));
   }, [cart]);
@@ -38,14 +40,17 @@ function App() {
     );
   }
 
+  // Savatni bo'shatish
   function clearCart() {
     setCart([]);
   }
 
+  // Sarlavhadagi "Savat" yonida ko'rinadigan umumiy son
   const cartCount = cart.reduce((sum, c) => sum + c.quantity, 0);
 
   return (
     <BrowserRouter>
+      {/* Yuqori menyu */}
       <header className="header">
         <div className="container header-inner">
           <NavLink to="/" className="logo">
@@ -63,6 +68,7 @@ function App() {
       </header>
 
       <main className="container">
+        {/* Manzilga qarab kerakli sahifa ochiladi */}
         <Routes>
           <Route path="/" element={<MenuPage cart={cart} addToCart={addToCart} />} />
           <Route

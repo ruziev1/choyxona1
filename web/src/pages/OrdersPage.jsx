@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { getOrders, updateOrderStatus } from '../api';
 import { formatPrice, formatDate, STATUS_LABELS, NEXT_STATUS } from '../utils';
 
+// Buyurtmalar ro'yxati sahifasi
 function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [status, setStatus] = useState(''); // '' = hammasi
   const [error, setError] = useState('');
 
+  // Tanlangan holat bo'yicha buyurtmalarni yuklash
   async function loadOrders() {
     try {
       setOrders(await getOrders(status));
@@ -21,6 +23,7 @@ function OrdersPage() {
     loadOrders();
   }, [status]);
 
+  // Buyurtmani keyingi holatga o'tkazish
   async function nextStatus(order) {
     await updateOrderStatus(order.id, NEXT_STATUS[order.status]);
     loadOrders();
@@ -32,6 +35,7 @@ function OrdersPage() {
         <h1>Buyurtmalar</h1>
       </div>
 
+      {/* Holat bo'yicha filtr */}
       <div className="tabs">
         <button className={status === '' ? 'tab active' : 'tab'} onClick={() => setStatus('')}>
           Hammasi
@@ -46,6 +50,7 @@ function OrdersPage() {
       {error && <p className="error">{error}</p>}
       {orders.length === 0 && <p className="empty">Buyurtmalar yo'q</p>}
 
+      {/* Har bir buyurtma bitta qator */}
       <div className="panel">
         {orders.map((o) => (
           <div key={o.id} className="order-row">

@@ -5,12 +5,14 @@ import {
 import { getMenu } from '../api';
 import { formatPrice, colors } from '../utils';
 
+// Menyu ekrani
 export default function MenuScreen({ cart, addToCart }) {
   const [menu, setMenu] = useState([]);
   const [category, setCategory] = useState('Hammasi');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // Backenddan menyuni yuklash
   async function loadMenu() {
     setError('');
     try {
@@ -22,10 +24,12 @@ export default function MenuScreen({ cart, addToCart }) {
     }
   }
 
+  // Ekran ochilganda bir marta yuklaymiz
   useEffect(() => {
     loadMenu();
   }, []);
 
+  // Takrorlanmas kategoriyalar ro'yxati
   const categories = ['Hammasi', ...new Set(menu.map((m) => m.category))];
   // Sotuvda yo'q taomlarni mijozga ko'rsatmaymiz
   const shown = menu.filter(
@@ -33,6 +37,7 @@ export default function MenuScreen({ cart, addToCart }) {
   );
   const inCart = (id) => cart.find((c) => c.id === id)?.quantity || 0;
 
+  // Yuklanish va xato holatlari
   if (loading) return <ActivityIndicator style={{ marginTop: 40 }} color={colors.brand} />;
   if (error) {
     return (
@@ -62,6 +67,7 @@ export default function MenuScreen({ cart, addToCart }) {
         </ScrollView>
       </View>
 
+      {/* Taomlar ro'yxati */}
       <FlatList
         data={shown}
         keyExtractor={(item) => String(item.id)}
@@ -88,6 +94,7 @@ export default function MenuScreen({ cart, addToCart }) {
   );
 }
 
+// Ekran uslublari
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
   error: { color: colors.danger, textAlign: 'center' },

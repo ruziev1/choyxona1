@@ -4,15 +4,18 @@ import { getOrder, updateOrderStatus, deleteOrder } from '../api';
 import { formatPrice, formatDate, STATUS_LABELS, NEXT_STATUS, colors } from '../utils';
 import StatusBadge from '../components/StatusBadge';
 
+// Bitta buyurtma ekrani
 export default function OrderDetailScreen({ orderId, goBack }) {
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  // Buyurtmani id bo'yicha yuklaymiz
   useEffect(() => {
     getOrder(orderId).then(setOrder).catch((err) => setError(err.message));
   }, [orderId]);
 
+  // Keyingi holatga o'tkazish
   async function nextStatus() {
     try {
       setOrder(await updateOrderStatus(order.id, NEXT_STATUS[order.status]));
@@ -21,6 +24,7 @@ export default function OrderDetailScreen({ orderId, goBack }) {
     }
   }
 
+  // O'chirib, ro'yxatga qaytish
   async function handleDelete() {
     await deleteOrder(order.id);
     goBack();
@@ -100,6 +104,7 @@ export default function OrderDetailScreen({ orderId, goBack }) {
   );
 }
 
+// Ekran uslublari
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   title: { fontSize: 22, fontWeight: '700', color: colors.ink },

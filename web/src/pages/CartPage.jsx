@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { createOrder } from '../api';
 import { formatPrice } from '../utils';
 
+// Savat sahifasi: miqdorni o'zgartirish va buyurtma berish
 function CartPage({ cart, changeQuantity, clearCart }) {
   const [customerName, setCustomerName] = useState('');
   const [error, setError] = useState('');
@@ -13,6 +14,7 @@ function CartPage({ cart, changeQuantity, clearCart }) {
   // Haqiqiy jami summani backend (order.service.js) bazadagi narxlar bo'yicha hisoblaydi.
   const total = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
 
+  // Buyurtmani backendga yuborish (faqat id va miqdor, narx yuborilmaydi)
   async function handleOrder(e) {
     e.preventDefault();
     setError('');
@@ -31,6 +33,7 @@ function CartPage({ cart, changeQuantity, clearCart }) {
     }
   }
 
+  // Savat bo'sh bo'lsa alohida ko'rinish
   if (cart.length === 0) {
     return (
       <div className="empty">

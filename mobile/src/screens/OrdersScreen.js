@@ -4,11 +4,13 @@ import { getOrders } from '../api';
 import { formatPrice, formatDate, colors } from '../utils';
 import StatusBadge from '../components/StatusBadge';
 
+// Buyurtmalar ro'yxati ekrani
 export default function OrdersScreen({ openOrder }) {
   const [orders, setOrders] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
 
+  // Buyurtmalarni yuklash
   async function loadOrders() {
     setRefreshing(true);
     setError('');
@@ -21,6 +23,7 @@ export default function OrdersScreen({ openOrder }) {
     }
   }
 
+  // Ekran ochilganda yuklaymiz
   useEffect(() => {
     loadOrders();
   }, []);
@@ -53,6 +56,7 @@ export default function OrdersScreen({ openOrder }) {
   );
 }
 
+// Ekran uslublari
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.panel, borderRadius: 14, borderWidth: 1, borderColor: colors.line,

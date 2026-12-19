@@ -17,6 +17,7 @@ export default function App() {
   // Savat: [{ id, name, price, quantity }]
   const [cart, setCart] = useState([]);
 
+  // Savatga qo'shish: bor bo'lsa sonini oshiramiz
   function addToCart(item) {
     const exists = cart.find((c) => c.id === item.id);
     if (exists) {
@@ -26,6 +27,7 @@ export default function App() {
     }
   }
 
+  // Sonini o'zgartirish, 0 bo'lsa savatdan chiqaramiz
   function changeQuantity(id, delta) {
     setCart(
       cart
@@ -34,6 +36,7 @@ export default function App() {
     );
   }
 
+  // Buyurtma tafsiloti ekranini ochish
   function openOrder(id) {
     setOrderId(id);
     setScreen('detail');
@@ -41,6 +44,7 @@ export default function App() {
 
   const cartCount = cart.reduce((sum, c) => sum + c.quantity, 0);
 
+  // Har ekranning sarlavhasi
   const titles = {
     menu: 'Menyu',
     cart: 'Savat',
@@ -100,6 +104,7 @@ export default function App() {
   );
 }
 
+// Pastki menyudagi bitta tugma
 function TabButton({ label, active, onPress }) {
   return (
     <Pressable style={styles.tab} onPress={onPress}>

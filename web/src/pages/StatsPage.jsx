@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { getStats } from '../api';
 import { formatPrice, STATUS_LABELS } from '../utils';
 
+// Statistika sahifasi
 function StatsPage() {
   const [stats, setStats] = useState(null);
   const [error, setError] = useState('');
 
+  // Sahifa ochilganda statistikani yuklaymiz
   useEffect(() => {
     getStats().then(setStats).catch((err) => setError(err.message));
   }, []);
@@ -20,6 +22,7 @@ function StatsPage() {
     <>
       <h1>Statistika</h1>
 
+      {/* Asosiy ko'rsatkichlar */}
       <div className="stat-grid">
         <div className="stat">
           <span className="muted small">Jami buyurtmalar</span>
@@ -39,6 +42,7 @@ function StatsPage() {
         </div>
       </div>
 
+      {/* Holatlar va eng ko'p sotilgan taomlar */}
       <div className="two-col">
         <div className="panel">
           <h3>Holatlar bo'yicha</h3>

@@ -4,6 +4,7 @@ const httpError = require('../utils/httpError');
 // Buyurtma holatlari (tartib bo'yicha)
 const STATUSES = ['qabul_qilindi', 'tayyorlanmoqda', 'tayyor'];
 
+// id ni tekshirish
 function toId(id) {
   const num = Number(id);
   if (!Number.isInteger(num) || num <= 0) {
@@ -17,6 +18,7 @@ const includeItems = {
   items: { include: { menuItem: { select: { name: true, category: true } } } },
 };
 
+// Buyurtmalar ro'yxati, yangilari birinchi
 async function getAll(status) {
   if (status && !STATUSES.includes(status)) {
     throw httpError(400, "Bunday holat yo'q");
@@ -28,6 +30,7 @@ async function getAll(status) {
   });
 }
 
+// Bitta buyurtma; topilmasa 404
 async function getById(id) {
   const order = await prisma.order.findUnique({
     where: { id: toId(id) },
@@ -61,6 +64,7 @@ async function create(body) {
   const ids = cart.map((row) => Number(row.menuItemId));
   const menuItems = await prisma.menuItem.findMany({ where: { id: { in: ids } } });
 
+  // Jami summa va buyurtma qatorlarini tayyorlaymiz
   let total = 0;
   const orderItems = [];
 
@@ -93,6 +97,7 @@ async function create(body) {
   });
 }
 
+// Buyurtma holatini o'zgartirish
 async function updateStatus(id, status) {
   if (!STATUSES.includes(status)) {
     throw httpError(400, `Holat quyidagilardan biri bo'lishi kerak: ${STATUSES.join(', ')}`);
@@ -112,6 +117,7 @@ async function updateStatus(id, status) {
   });
 }
 
+// Buyurtmani o'chirish
 async function remove(id) {
   const order = await getById(id);
   // OrderItem lar schema dagi onDelete: Cascade tufayli o'zi o'chadi
@@ -122,9 +128,11 @@ async function remove(id) {
 async function getStats() {
   const orders = await prisma.order.findMany();
 
+  // Umumiy son va tushum
   const totalOrders = orders.length;
   const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
 
+  // Har bir holatda nechta buyurtma bor
   const byStatus = {};
   for (const s of STATUSES) {
     byStatus[s] = orders.filter((o) => o.status === s).length;
@@ -153,6 +161,7 @@ async function getStats() {
     quantity: g._sum.quantity,
   }));
 
+  // Frontendga qaytadigan statistika
   return {
     totalOrders,
     totalRevenue,

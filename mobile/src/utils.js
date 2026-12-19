@@ -3,18 +3,21 @@ export function formatPrice(sum) {
   return String(sum).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
 }
 
+// Sanani "kun.oy soat:daqiqa" ko'rinishiga o'tkazadi
 export function formatDate(date) {
   const d = new Date(date);
   const pad = (n) => String(n).padStart(2, '0');
   return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+// Holatlarning ekrandagi nomlari
 export const STATUS_LABELS = {
   qabul_qilindi: 'Qabul qilindi',
   tayyorlanmoqda: 'Tayyorlanmoqda',
   tayyor: 'Tayyor',
 };
 
+// Keyingi holat
 export const NEXT_STATUS = {
   qabul_qilindi: 'tayyorlanmoqda',
   tayyorlanmoqda: 'tayyor',
@@ -32,6 +35,7 @@ export const colors = {
   danger: '#b3402f',
 };
 
+// Holat yorliqlari ranglari
 export const STATUS_COLORS = {
   qabul_qilindi: { bg: '#fdf0d9', text: '#9a6a12' },
   tayyorlanmoqda: { bg: '#e3edf9', text: '#2f5d8a' },

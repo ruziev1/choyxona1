@@ -3,6 +3,7 @@ export function formatPrice(sum) {
   return sum.toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
 }
 
+// Sanani "kun.oy soat:daqiqa" ko'rinishiga o'tkazadi
 export function formatDate(date) {
   return new Date(date).toLocaleString('ru-RU', {
     day: '2-digit',

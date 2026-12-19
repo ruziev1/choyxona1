@@ -8,6 +8,7 @@ function MenuFormPage() {
   const isEdit = Boolean(id);
   const navigate = useNavigate();
 
+  // Formadagi barcha maydonlar bitta state da
   const [form, setForm] = useState({
     name: '',
     category: '',
@@ -26,11 +27,13 @@ function MenuFormPage() {
     }
   }, [id]);
 
+  // Istalgan maydon o'zgarsa, name atributi bo'yicha yangilaymiz
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === 'checkbox' ? checked : value });
   }
 
+  // Saqlash: tahrirlashda PUT, yangi taomda POST
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');

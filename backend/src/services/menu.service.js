@@ -2,6 +2,7 @@
 const prisma = require('../prisma');
 const httpError = require('../utils/httpError');
 
+// URL dagi id musbat butun son ekanini tekshiradi
 function toId(id) {
   const num = Number(id);
   if (!Number.isInteger(num) || num <= 0) {
@@ -48,6 +49,7 @@ function validate(body, isNew) {
   return data;
 }
 
+// Taomlar ro'yxati: kategoriya, keyin nom bo'yicha saralangan
 async function getAll(category) {
   const where = category ? { category } : {};
   return prisma.menuItem.findMany({
@@ -56,23 +58,27 @@ async function getAll(category) {
   });
 }
 
+// Bitta taom; topilmasa 404
 async function getById(id) {
   const item = await prisma.menuItem.findUnique({ where: { id: toId(id) } });
   if (!item) throw httpError(404, 'Taom topilmadi');
   return item;
 }
 
+// Tekshirib, bazaga yangi taom yozadi
 async function create(body) {
   const data = validate(body, true);
   return prisma.menuItem.create({ data });
 }
 
+// Faqat yuborilgan maydonlarni yangilaydi
 async function update(id, body) {
   await getById(id); // avval bor-yo'qligini tekshiramiz
   const data = validate(body, false);
   return prisma.menuItem.update({ where: { id: toId(id) }, data });
 }
 
+// O'chirish: buyurtmalarda ishlatilgan taomga ruxsat yo'q
 async function remove(id) {
   await getById(id);
 

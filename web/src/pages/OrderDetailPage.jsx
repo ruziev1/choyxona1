@@ -3,20 +3,24 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getOrder, updateOrderStatus, deleteOrder } from '../api';
 import { formatPrice, formatDate, STATUS_LABELS, NEXT_STATUS } from '../utils';
 
+// Bitta buyurtma tafsiloti sahifasi
 function OrderDetailPage() {
   const { id } = useParams(); // manzildagi :id
   const navigate = useNavigate();
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
 
+  // Sahifa ochilganda buyurtmani id bo'yicha yuklaymiz
   useEffect(() => {
     getOrder(id).then(setOrder).catch((err) => setError(err.message));
   }, [id]);
 
+  // Keyingi holatga o'tkazish
   async function nextStatus() {
     setOrder(await updateOrderStatus(order.id, NEXT_STATUS[order.status]));
   }
 
+  // O'chirib, ro'yxatga qaytish
   async function handleDelete() {
     if (!confirm("Buyurtma o'chirilsinmi?")) return;
     await deleteOrder(order.id);
@@ -26,6 +30,7 @@ function OrderDetailPage() {
   if (error) return <p className="error">{error}</p>;
   if (!order) return <p className="empty">Yuklanmoqda...</p>;
 
+  // Holat bosqichlari va hozirgi bosqich raqami
   const steps = Object.keys(STATUS_LABELS);
   const current = steps.indexOf(order.status);
 
@@ -66,6 +71,7 @@ function OrderDetailPage() {
         </div>
       </div>
 
+      {/* Amal tugmalari */}
       <div className="actions">
         {NEXT_STATUS[order.status] && (
           <button className="btn" onClick={nextStatus}>

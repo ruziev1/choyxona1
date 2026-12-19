@@ -5,6 +5,7 @@ import {
 import { createOrder } from '../api';
 import { formatPrice, colors } from '../utils';
 
+// Savat ekrani: miqdor, ism va buyurtma berish
 export default function CartScreen({ cart, changeQuantity, clearCart, onOrdered, goToMenu }) {
   const [customerName, setCustomerName] = useState('');
   const [error, setError] = useState('');
@@ -13,6 +14,7 @@ export default function CartScreen({ cart, changeQuantity, clearCart, onOrdered,
   // Ko'rsatish uchun taxminiy jami. Haqiqiy jamini backend hisoblaydi.
   const total = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
 
+  // Buyurtmani backendga yuborish
   async function handleOrder() {
     setError('');
     setSending(true);
@@ -31,6 +33,7 @@ export default function CartScreen({ cart, changeQuantity, clearCart, onOrdered,
     }
   }
 
+  // Savat bo'sh holati
   if (cart.length === 0) {
     return (
       <View style={styles.center}>
@@ -104,6 +107,7 @@ export default function CartScreen({ cart, changeQuantity, clearCart, onOrdered,
   );
 }
 
+// Ekran uslublari
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24 },
   title: { fontSize: 22, fontWeight: '700', color: colors.ink },

@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { getMenu, deleteMenuItem, updateMenuItem } from '../api';
 import { formatPrice } from '../utils';
 
+// Menyu sahifasi: taomlar, kategoriya filtri, savatga qo'shish
 function MenuPage({ cart, addToCart }) {
   const [menu, setMenu] = useState([]);
   const [category, setCategory] = useState('Hammasi');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // Backenddan menyuni olish
   async function loadMenu() {
     try {
       setMenu(await getMenu());
@@ -24,6 +26,7 @@ function MenuPage({ cart, addToCart }) {
     loadMenu();
   }, []);
 
+  // Tasdiq so'rab taomni o'chirish
   async function handleDelete(item) {
     if (!confirm(`"${item.name}" o'chirilsinmi?`)) return;
     try {
@@ -34,6 +37,7 @@ function MenuPage({ cart, addToCart }) {
     }
   }
 
+  // Sotuvdan olish yoki qaytarish
   async function toggleAvailable(item) {
     await updateMenuItem(item.id, { available: !item.available });
     loadMenu();
@@ -43,6 +47,7 @@ function MenuPage({ cart, addToCart }) {
   const categories = ['Hammasi', ...new Set(menu.map((m) => m.category))];
   const shown = category === 'Hammasi' ? menu : menu.filter((m) => m.category === category);
 
+  // Shu taom savatda nechta ekanini topadi
   const inCart = (id) => cart.find((c) => c.id === id)?.quantity || 0;
 
   if (loading) return <p className="empty">Yuklanmoqda...</p>;
@@ -58,6 +63,7 @@ function MenuPage({ cart, addToCart }) {
         <Link to="/menu/new" className="btn btn-outline">+ Taom qo'shish</Link>
       </div>
 
+      {/* Kategoriya tugmalari */}
       <div className="tabs">
         {categories.map((c) => (
           <button
@@ -70,6 +76,7 @@ function MenuPage({ cart, addToCart }) {
         ))}
       </div>
 
+      {/* Taom kartochkalari */}
       <div className="grid">
         {shown.map((item) => (
           <div key={item.id} className={item.available ? 'card' : 'card card-off'}>
